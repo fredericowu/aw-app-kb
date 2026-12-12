@@ -356,8 +356,11 @@ but are currently non-functional — see 4.4.
 | Path pattern | Use for |
 |---|---|
 | `memory/<topic>.md` | Agent lessons, bug fixes, architecture discoveries |
-| `docs/<area>/<topic>.md` | Reference documentation |
 | `skills/<skill-name>.md` | Skill documentation mirrors (distinct from the live `/opt/aw-workspace/skills/<id>/SKILL.md` — this is a KB *copy* for search, not the source of truth) |
 
 These are conventions enforced by usage, not by the app — `update_knowledge_base`
 accepts any relative path. Keep to them so search stays predictable.
+
+Do not file reference/design docs under `docs/<area>/<topic>.md`: `docs/` in
+aw-workspace holds that repo's own documentation only. Designs, analyses and
+proposals go to a presentation (plus a Kanban card comment), not the KB or repo.

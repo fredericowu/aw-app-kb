@@ -70,15 +70,23 @@ on:
     types: [opened, reopened, ready_for_review, synchronize, closed]
   issue_comment:
     types: [created]
-  # This repo's own CI, BY ITS `name:` (`.github/workflows/test.yml` starts
-  # with `name: Test`) — NOT its filename, NOT its job id. Confirm with
-  #   gh api repos/tekflox/aw-app-kb/actions/workflows \
+  # EVERY workflow in this repo that produces a merge-gating check, BY ITS
+  # `name:` — NOT its filename, NOT its job id. Here that is TWO workflows:
+  #   - `Test`  (`test.yml`)  -> `pytest`, `lint`
+  #   - `Build` (`build.yml`) -> `backend`, `frontend`, `image`
+  # (`Publish image` is `workflow_dispatch` only and `Security scan` is a
+  # weekly cron, so neither runs on a PR and neither belongs here.)
+  # The shared merge-attempt job refuses to merge while ANY check is still
+  # pending ("not merging yet — still running: backend") and relies on a
+  # `workflow_run` completion to retry. If the workflow that produces the
+  # pending check is not listed, no event ever arrives and a fully green PR
+  # sits unmerged (PR #17 did exactly this: Build finished after Test).
+  # Confirm names with
+  #   gh api repos/fredericowu/aw-app-kb/actions/workflows \
   #     --jq '.workflows[].name'
-  # Get it wrong, or rename that workflow later, and nothing fails loudly:
-  # the event simply stops arriving and merges whose CI finishes after the
-  # review verdict quietly stop happening.
+  # Get it wrong, or rename a workflow later, and nothing fails loudly.
   workflow_run:
-    workflows: ["Test"]
+    workflows: ["Test", "Build"]
     types: [completed]
 
 # Stays in the caller, not in the reusable workflow: what needs serializing

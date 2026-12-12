@@ -83,7 +83,10 @@ TOOLS_SCHEMA = [
                         "Relative path within the knowledge base. Use the correct "
                         "subfolder for the content type: 'memory/<topic>.md' for "
                         "agent-generated lessons, fixes, and debugging findings; "
-                        "'docs/<area>/<topic>.md' for architecture/platform documentation."
+                        "'skills/<skill-name>.md' for skill documentation mirrors. "
+                        "Do not file design or analysis docs under 'docs/': designs, "
+                        "analyses and proposals go to a presentation plus a Kanban "
+                        "card comment, not the knowledge base."
                     ),
                 },
                 "content": {

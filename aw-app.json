@@ -107,7 +107,7 @@
       {
         "id": "aw-kb-curator",
         "path": "skills/aw-kb-curator/SKILL.md",
-        "description": "Curate this workspace's knowledge base, agent memory, and skill health \u2014 review KB docs for staleness/duplicates/gaps, audit auto-memory entries for conflicts and drift, and flag skills with low retro scores or no recent use. Use when the user says \"revisa o KB\", \"curate knowledge base\", \"kb-curator\", \"revisa a mem\u00f3ria\" or when running a scheduled knowledge audit."
+        "description": "Curate this workspace's knowledge base, agent memory, and skill health \u2014 review KB docs for staleness/duplicates/gaps, audit auto-memory entries for conflicts and drift, and flag skills with low retro scores or no recent use. Use when the user says \"review the KB\", \"curate knowledge base\", \"kb-curator\", \"review memory\" or when running a scheduled knowledge audit."
       }
     ],
     "knowledge": {

@@ -1,6 +1,6 @@
 ---
 name: aw-kb-curator
-description: Curate this workspace's knowledge base, agent memory, and skill health — review KB docs for staleness/duplicates/gaps, audit auto-memory entries for conflicts and drift, and flag skills with low retro scores or no recent use. Use when the user says "revisa o KB", "curate knowledge base", "kb-curator", "revisa a memória" or when running a scheduled knowledge audit.
+description: Curate this workspace's knowledge base, agent memory, and skill health — review KB docs for staleness/duplicates/gaps, audit auto-memory entries for conflicts and drift, and flag skills with low retro scores or no recent use. Use when the user says "review the KB", "curate knowledge base", "kb-curator", "review memory" or when running a scheduled knowledge audit.
 ---
 
 # aw-kb-curator — Knowledge Base, Memory & Skill Health Curator
